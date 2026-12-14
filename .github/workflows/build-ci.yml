@@ -9,7 +9,7 @@ env:
 
 on:
   push:
-    branches: [15.x.x, hotfix/15.*]
+    branches: [18.x.x, hotfix/18.*]
     paths: ['projects/ontimize-web-ngx-filemanager/**']
   pull_request:
     types: [opened, synchronize, labeled]
