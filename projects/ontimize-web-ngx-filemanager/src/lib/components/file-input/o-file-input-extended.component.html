@@ -4,7 +4,7 @@
       <input #inputShowValue matInput type="text" [attr.id]="getAttribute()" [id]="getAttribute()" [formControlName]="getAttribute()"
         [placeholder]="placeHolder" [ngModel]="getValue()" (ngModelChange)="innerOnChange($event)" readonly>
       @if (getValue()) {
-        <div matSuffix (click)="$event.stopPropagation()" class="o-flex-row o-layout-align-sb-center o-file-input-buttons">
+        <div matSuffix (click)="$event.stopPropagation()" (keydown.enter)="$event.stopPropagation()" class="o-flex-row o-layout-align-sb-center o-file-input-buttons">
           <button type="button" mat-icon-button (click)="onClickClearValue($event)">
             <mat-icon aria-label="Clear">clear</mat-icon>
           </button>
