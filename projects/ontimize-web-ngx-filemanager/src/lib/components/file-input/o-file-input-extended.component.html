@@ -4,7 +4,7 @@
       <input #inputShowValue matInput type="text" [attr.id]="getAttribute()" [id]="getAttribute()" [formControlName]="getAttribute()"
         [placeholder]="placeHolder" [ngModel]="getValue()" (ngModelChange)="innerOnChange($event)" readonly>
       @if (getValue()) {
-        <div matSuffix (click)="$event.stopPropagation()" class="o-flex-row o-flex-align-space-between-center o-file-input-buttons">
+        <div matSuffix (click)="$event.stopPropagation()" class="o-flex-row o-layout-align-sb-center o-file-input-buttons">
           <button type="button" mat-icon-button (click)="onClickClearValue($event)">
             <mat-icon aria-label="Clear">clear</mat-icon>
           </button>
@@ -39,7 +39,7 @@
           <mat-list-item>
             <mat-icon mat-list-icon>insert_drive_file</mat-icon>
             <span mat-line>{{ file.name }}</span>
-            <div class="o-flex-row o-flex-align-space-between-center">
+            <div class="o-flex-row o-layout-align-sb-center">
               @if (splitUpload && file.isUploading) {
                 <mat-progress-spinner color="accent" mode="determinate" [value]="file.progress" class="uploading"></mat-progress-spinner>
               }

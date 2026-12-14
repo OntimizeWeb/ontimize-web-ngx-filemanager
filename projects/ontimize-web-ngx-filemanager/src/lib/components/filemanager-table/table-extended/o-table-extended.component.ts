@@ -5,6 +5,7 @@ import { AfterViewInit, ChangeDetectionStrategy, Component, forwardRef, Injector
 import { MatDialogConfig } from '@angular/material/dialog';
 import {
   AbstractComponentStateService,
+  OActionStyleProvider,
   ObservableWrapper,
   OColumn,
   OntimizeServiceProvider,
@@ -39,6 +40,7 @@ import { ObserversModule } from '@angular/cdk/observers';
     OTableDataSourceService,
     { provide: OTableComponent, useExisting: forwardRef(() => OTableExtendedComponent) },
     { provide: OTableBase, useExisting: forwardRef(() => OTableExtendedComponent) },
+    { provide: OActionStyleProvider, useExisting: forwardRef(() => OTableExtendedComponent) },
     { provide: AbstractComponentStateService, useClass: OTableComponentStateService, deps: [Injector] },
     { provide: VIRTUAL_SCROLL_STRATEGY, useClass: OTableVirtualScrollStrategy },
     OTableLoadingService
