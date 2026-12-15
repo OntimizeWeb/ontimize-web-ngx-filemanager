@@ -1,8 +1,8 @@
 import { HttpEventType } from '@angular/common/http';
-import { AfterViewInit, Component, forwardRef, Inject, Injector, OnDestroy, OnInit, Optional, ViewChild, ViewEncapsulation } from '@angular/core';
+import { AfterViewInit, Component, forwardRef, inject, Inject, Injector, OnDestroy, OnInit, Optional, ViewChild, ViewEncapsulation } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
-import { BooleanInputConverter, DialogService, NumberInputConverter, OFormComponent, OnClickTableEvent, OntimizeWebModule, OTranslateService } from 'ontimize-web-ngx';
+import { BooleanInputConverter, DialogService, NumberInputConverter, OFormComponent, OnClickTableEvent, OntimizeWebModule, OTranslateService, O_DATE_ADAPTER } from 'ontimize-web-ngx';
 import { BehaviorSubject, Subscription } from 'rxjs';
 
 import { WorkspaceS3 } from '../../interfaces/workspaceS3.interface';
@@ -76,6 +76,9 @@ export class OFileManagerTableComponent implements OnInit, OnDestroy, AfterViewI
 
   public static readonly S3_SERVICE_TYPE = 'FileManagerS3Service';
   public static readonly S3_TYPE = 'S3';
+
+  /** Creation date column format, written in the token syntax of the active date adapter (Luxon by default) */
+  public readonly creationDateFormat: string = inject(O_DATE_ADAPTER, { optional: true }) === 'moment' ? 'D/M/YYYY HH:mm:ss' : 'd/M/yyyy HH:mm:ss';
 
   type: string = OFileManagerTableComponent.DEFAULT_SERVICE_TYPE;
   workspaceS3: (values: { [key: string]: any }) => WorkspaceS3;

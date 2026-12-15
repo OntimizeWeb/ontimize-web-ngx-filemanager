@@ -24,7 +24,7 @@
     <o-table-column attr="size" title="size" orderable="no">
       <o-table-column-renderer-filesize></o-table-column-renderer-filesize>
     </o-table-column>
-    <o-table-column attr="creationDate" title="creationDate" orderable="no" type="date" format="D/M/YYYY HH:mm:ss"></o-table-column>
+    <o-table-column attr="creationDate" title="creationDate" orderable="no" type="date" [format]="creationDateFormat"></o-table-column>
 
     <o-table-context-menu [context-menu]="itemsContextMenu" copy="no" delete="no" edit="no" filter="no" insert="no" view-detail="no"
       group-by-row="no"></o-table-context-menu>
