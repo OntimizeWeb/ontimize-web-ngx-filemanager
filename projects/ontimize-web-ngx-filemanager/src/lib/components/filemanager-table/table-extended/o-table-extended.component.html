@@ -43,11 +43,10 @@
     <mat-icon role="button" tabindex="0" (click)="onGoToRootFolderClick()" (keydown.enter)="onGoToRootFolderClick()"
       (keydown.space)="$event.preventDefault(); onGoToRootFolderClick()" class="breadcrumb-root">home</mat-icon>
     @for (item of breadcrumbs; track item; let i = $index) {
-      <div role="button" tabindex="0" (click)="onBreadcrumbItemClick(item.filter, i)" (keydown.enter)="onBreadcrumbItemClick(item.filter, i)"
-        (keydown.space)="$event.preventDefault(); onBreadcrumbItemClick(item.filter, i)" class="o-flex-row o-layout-align-center-center breadcrumb-item">
+      <button type="button" (click)="onBreadcrumbItemClick(item.filter, i)" class="o-flex-row o-layout-align-center-center breadcrumb-item">
         <mat-icon color="accent">chevron_right</mat-icon>
-        <div class="breadcrumb-item-text">{{ item.item.name }}</div>
-      </div>
+        <span class="breadcrumb-item-text">{{ item.item.name }}</span>
+      </button>
     }
   </div>
 
@@ -364,12 +363,11 @@
       <ng-container [ngTemplateOutlet]="column.editor?.templateref" [ngTemplateOutletContext]="{ cellvalue: row[column.name], rowvalue:row }">
       </ng-container>
     } @else if (column.type === 'editButtonInRow' || column.type === 'detailButtonInRow') {
-      <div class="o-layout-align-center-center o-action-cell-renderer" role="button" tabindex="0"
+      <button type="button" class="o-layout-align-center-center o-action-cell-renderer"
         [attr.data-testid]="getRowDataTestId(row) ? getRowDataTestId(row) + '-' + column.type : null"
-        (click)="onDetailButtonClick(column, row, $event)" (keydown.enter)="onDetailButtonClick(column, row, $event)"
-        (keydown.space)="onDetailButtonClick(column, row, $event)">
+        (click)="onDetailButtonClick(column, row, $event)">
         <mat-icon>{{ getDetailButtonIcon(column) }}</mat-icon>
-      </div>
+      </button>
     } @else {
       {{ row[column.name] }}
     }
