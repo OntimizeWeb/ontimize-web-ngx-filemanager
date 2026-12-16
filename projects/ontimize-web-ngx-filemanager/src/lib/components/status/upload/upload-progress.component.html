@@ -1,47 +1,44 @@
-<div [@containerPosition]="_getContainerState()" [class.opened]="isOpened" class="upload-progress-container mat-elevation-z4"
-  fxLayout="column" fxLayoutAlign="center center" fxFlex="30">
+<div [@containerPosition]="_getContainerState()" [class.opened]="isOpened" class="upload-progress-container mat-elevation-z4 o-flex-column o-layout-align-center-center" style="flex: 0 0 30%">
 
-  <mat-toolbar color="primary" class="upload-progress-toolbar">
-    <div class="mat-toolbar-tools" fxLayout="row" fxFill fxLayoutAlign="start center">
-
-      <div *ngIf="title" fxLayout="row" fxLayoutAlign="center center">
-        <span>{{ title }}</span>
-      </div>
-      <span class="fill-remaining"></span>
-
-      <button type="button" mat-icon-button (click)="onToggleCollapse()">
-        <mat-icon *ngIf="!collapsed">keyboard_arrow_down</mat-icon>
-        <mat-icon *ngIf="collapsed">keyboard_arrow_up</mat-icon>
-      </button>
-
-      <button type="button" mat-icon-button (click)="onClose()">
-        <mat-icon>close</mat-icon>
-      </button>
-    </div>
-  </mat-toolbar>
+  <o-filemanager-progress-toolbar [title]="title" [collapsed]="collapsed" (toggleCollapse)="onToggleCollapse()"
+    (closed)="onClose()"></o-filemanager-progress-toolbar>
 
   <!-- mat-expansion-panel-content -->
   <div [class.collapsed]="collapsed" class="upload-progress-content" [@contentExpansion]="_getExpandedState()">
-    <mat-list fxFlex>
-      <mat-list-item *ngFor="let file of uploaderFiles">
-        <div fxLayout="row" fxLayoutAlign="space-between center" class="file-data">
-          <span class="file-name" [class.uploading]="file.isUploading"> {{ file.name }} </span>
-          <span class="file-cancelled-text" *ngIf="!file.isUploaded && file.isCancel"> {{ cancelledUploadText }} </span>
+    <mat-list class="o-flex">
+      @for (file of uploaderFiles; track file) {
+        <mat-list-item>
+          <div class="o-flex-row o-layout-align-sb-center file-data">
+            <span class="file-name" [class.uploading]="file.isUploading"> {{ file.name }} </span>
+            @if (!file.isUploaded && file.isCancel) {
+              <span class="file-cancelled-text"> {{ cancelledUploadText }} </span>
+            }
 
-          <span class="fill-remaining"></span>
-          <mat-progress-spinner *ngIf="file.isUploading" color="accent" mode="determinate" [value]="file.progress" class="uploading"
-            strokeWidth="3" diameter="24">
-          </mat-progress-spinner>
+            <span class="fill-remaining"></span>
+            @if (file.isUploading) {
+              <mat-progress-spinner color="accent" mode="determinate" [value]="file.progress" class="uploading"
+                strokeWidth="3" diameter="24">
+              </mat-progress-spinner>
+            }
 
-          <button type="button" mat-icon-button *ngIf="file.isUploading" (click)="onCancelFileUpload(file)">
-            <mat-icon>close</mat-icon>
-          </button>
+            @if (file.isUploading) {
+              <button type="button" mat-icon-button (click)="onCancelFileUpload(file)">
+                <mat-icon>close</mat-icon>
+              </button>
+            }
 
-          <mat-icon *ngIf="file.isUploaded && file.isSuccess" class="uploaded">check_circle</mat-icon>
-          <mat-icon *ngIf="file.isUploaded && file.isError" class="error">error</mat-icon>
-          <mat-icon *ngIf="!file.isUploaded && file.isCancel" class="cancelled">warning</mat-icon>
-        </div>
-      </mat-list-item>
+            @if (file.isUploaded && file.isSuccess) {
+              <mat-icon class="uploaded">check_circle</mat-icon>
+            }
+            @if (file.isUploaded && file.isError) {
+              <mat-icon class="error">error</mat-icon>
+            }
+            @if (!file.isUploaded && file.isCancel) {
+              <mat-icon class="cancelled">warning</mat-icon>
+            }
+          </div>
+        </mat-list-item>
+      }
     </mat-list>
   </div>
 

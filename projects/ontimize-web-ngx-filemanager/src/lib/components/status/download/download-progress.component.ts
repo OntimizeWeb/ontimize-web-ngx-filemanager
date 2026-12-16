@@ -1,7 +1,13 @@
-import { animate, state, style, transition, trigger } from '@angular/animations';
 import { AfterViewInit, Component, ViewEncapsulation } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatListModule } from '@angular/material/list';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 import { OFileManagerTranslatePipe } from '../../../util/o-filemanager-translate.pipe';
+import { PROGRESS_PANEL_ANIMATIONS } from '../shared/progress-panel.animations';
+import { OFileManagerProgressToolbarComponent } from '../shared/progress-toolbar.component';
 
 export const DEFAULT_INPUTS_DOWNLOAD_PROGRESS = [
   'title',
@@ -11,30 +17,19 @@ export const DEFAULT_INPUTS_DOWNLOAD_PROGRESS = [
 export const DEFAULT_OUTPUTS_DOWNLOAD_PROGRESS = [
 ];
 
-export const EXPANSION_PANEL_ANIMATION_TIMING = '225ms cubic-bezier(0.4,0.0,0.2,1)';
-
 @Component({
   selector: 'download-progress',
   templateUrl: './download-progress.component.html',
   styleUrls: ['./download-progress.component.scss'],
+  standalone: true,
+  imports: [CommonModule, MatButtonModule, MatIconModule, MatListModule, MatProgressSpinnerModule, OFileManagerProgressToolbarComponent],
   inputs: DEFAULT_INPUTS_DOWNLOAD_PROGRESS,
   outputs: DEFAULT_OUTPUTS_DOWNLOAD_PROGRESS,
   encapsulation: ViewEncapsulation.None,
   host: {
     '[class.download-progress]': 'true'
   },
-  animations: [
-    trigger('contentExpansion', [
-      state('collapsed', style({ height: '0px' })),
-      state('expanded', style({ height: '*' })),
-      transition('expanded <=> collapsed', animate(EXPANSION_PANEL_ANIMATION_TIMING))
-    ]),
-    trigger('containerPosition', [
-      state('opened', style({ opacity: '1' })),
-      state('closed', style({ opacity: '0.01', bottom: '0px' })),
-      transition('opened <=> closed', animate(EXPANSION_PANEL_ANIMATION_TIMING))
-    ])
-  ]
+  animations: PROGRESS_PANEL_ANIMATIONS
 })
 
 export class DownloadProgressComponent implements AfterViewInit {

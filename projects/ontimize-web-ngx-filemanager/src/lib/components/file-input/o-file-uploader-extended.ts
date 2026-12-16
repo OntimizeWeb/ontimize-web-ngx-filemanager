@@ -1,11 +1,11 @@
-import { IFileService, OFileItem, OFileUploader, OFormComponent } from 'ontimize-web-ngx';
+import { IFileService, IOFormParent, OFileItem, OFileUploader } from 'ontimize-web-ngx';
 
 import { IFileManagerService } from '../../interfaces/filemanager.service.interface';
 import { WorkspaceService } from '../../services/workspace.service';
 
 export class OFileUploaderExtended extends OFileUploader {
 
-  protected form: OFormComponent;
+  protected form: IOFormParent;
   parentKey: string;
   protected filemanagerService: IFileManagerService;
   protected parentItem: any;
@@ -14,7 +14,7 @@ export class OFileUploaderExtended extends OFileUploader {
   constructor(
     service: IFileService,
     entity: string,
-    form: OFormComponent,
+    form: IOFormParent,
     parentKey: string,
     filemanagerService: any,
     workspaceService: WorkspaceService
