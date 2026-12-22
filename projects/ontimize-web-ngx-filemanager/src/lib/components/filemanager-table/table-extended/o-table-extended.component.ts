@@ -5,6 +5,7 @@ import { AfterViewInit, ChangeDetectionStrategy, Component, forwardRef, Injector
 import { MatDialogConfig } from '@angular/material/dialog';
 import {
   AbstractComponentStateService,
+  OActionStyleProvider,
   ObservableWrapper,
   OColumn,
   OntimizeServiceProvider,
@@ -32,11 +33,14 @@ import { ObserversModule } from '@angular/cdk/observers';
 @Component({
   selector: 'o-table-extended',
   templateUrl: './o-table-extended.component.html',
+  standalone: true,
+  imports: [CommonModule, OntimizeWebModule, OFileManagerTranslateModule, ObserversModule],
   providers: [
     OntimizeServiceProvider,
     OTableDataSourceService,
     { provide: OTableComponent, useExisting: forwardRef(() => OTableExtendedComponent) },
     { provide: OTableBase, useExisting: forwardRef(() => OTableExtendedComponent) },
+    { provide: OActionStyleProvider, useExisting: forwardRef(() => OTableExtendedComponent) },
     { provide: AbstractComponentStateService, useClass: OTableComponentStateService, deps: [Injector] },
     { provide: VIRTUAL_SCROLL_STRATEGY, useClass: OTableVirtualScrollStrategy },
     OTableLoadingService
@@ -288,8 +292,7 @@ export class OTableExtendedComponent extends OTableComponent implements OnInit, 
 }
 
 @NgModule({
-  declarations: [OTableExtendedComponent, FolderNameDialogComponent],
-  imports: [CommonModule, OntimizeWebModule, OFileManagerTranslateModule, ObserversModule],
+  imports: [OTableExtendedComponent, FolderNameDialogComponent],
   exports: [OTableExtendedComponent]
 })
 export class OTableExtendedModule { }

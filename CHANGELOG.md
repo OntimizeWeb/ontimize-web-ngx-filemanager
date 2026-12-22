@@ -1,3 +1,44 @@
+## 18.0.0-next.1 (2026-12-22)
+> [!NOTE]
+> This version requires `ontimize-web-ngx` version `18.0.0-next.21` or higher.
+
+### Bug fixes
+* Fixed the format of the creation date column, which was not shown correctly with Luxon, the default date engine since `ontimize-web-ngx@18.0.0-next.10`. The format now follows the configured date adapter. ([5c6df8c](https://github.com/OntimizeWeb/ontimize-web-ngx-filemanager/commit/5c6df8c))
+* Fixed the filter icon of the column headers, which did not show which columns had an active filter, and added the header tooltip (`show-header-tooltip`). ([c02eb6c](https://github.com/OntimizeWeb/ontimize-web-ngx-filemanager/commit/c02eb6c))
+* Fixed the colours that used the removed `--o-primary-500` token. They now use `--mat-sys-primary`. ([8a60205](https://github.com/OntimizeWeb/ontimize-web-ngx-filemanager/commit/8a60205))
+* Fixed the layout of several components that used CSS classes the framework does not have (`o-flex-align-*`, `o-flex-1`). ([dfc505c](https://github.com/OntimizeWeb/ontimize-web-ngx-filemanager/commit/dfc505c))
+* The breadcrumb and the detail cell can be used with the keyboard. ([872159e](https://github.com/OntimizeWeb/ontimize-web-ngx-filemanager/commit/872159e)) ([af4869c](https://github.com/OntimizeWeb/ontimize-web-ngx-filemanager/commit/af4869c))
+
+### DEPENDENCY UPDATES
+* **Updated**: ontimize-web-ngx@18.0.0-next.21
+
+## 18.0.0-next.0 (2026-05-05)
+> [!NOTE]
+> This version requires `ontimize-web-ngx` version `18.0.0-next.0` or higher.
+
+### Features
+* Migration to Angular 18.
+* Migration to Angular Material 18 (MDC / Material 3 theming).
+* All components converted to standalone (`standalone: true`) with explicit `imports[]`. ([7d2a6a9](https://github.com/OntimizeWeb/ontimize-web-ngx-filemanager/commit/7d2a6a9))
+* Replaced `OTableSkeletonExtendedComponent` with the built-in `OTableSkeletonComponent` from `ontimize-web-ngx`. ([d5f3a60](https://github.com/OntimizeWeb/ontimize-web-ngx-filemanager/commit/d5f3a60))
+* Added `compilationMode: partial` to `tsconfig.lib.json` for ng-packagr partial compilation compatibility. ([c03bf9a](https://github.com/OntimizeWeb/ontimize-web-ngx-filemanager/commit/c03bf9a))
+* Migrated all component templates from `*ngIf`/`*ngFor`/`*ngSwitch` to Angular 17+ control flow syntax (`@if`/`@for`/`@switch`). ([1645e2c](https://github.com/OntimizeWeb/ontimize-web-ngx-filemanager/commit/1645e2c))
+
+### Bug fixes
+* Fixed `NullInjectorError` for `OFileManagerTranslatePipe` in `OFileManagerTableComponent` by adding it to `providers[]`. ([a792a39](https://github.com/OntimizeWeb/ontimize-web-ngx-filemanager/commit/a792a39))
+* Fixed `NullInjectorError` for `OFileManagerTranslatePipe` in `FolderNameDialogComponent` by adding it to `providers[]`; migrated template to `@if` control flow. ([45a72d0](https://github.com/OntimizeWeb/ontimize-web-ngx-filemanager/commit/45a72d0))
+* Fixed icon width in upload/download progress windows. ([0e5af50](https://github.com/OntimizeWeb/ontimize-web-ngx-filemanager/commit/0e5af50))
+* Added vertical padding to progress list items in upload/download progress components. ([06b776c](https://github.com/OntimizeWeb/ontimize-web-ngx-filemanager/commit/06b776c))
+
+### BREAKING CHANGES
+* `@angular/flex-layout` removed. Layout attributes (`fxLayout`, `fxFlex`, etc.) replaced with Ontimize CSS utility classes (`o-flex-row`, `o-flex-column`, `o-flex-fill`, etc.).
+* Requires `ontimize-web-ngx@18.0.0-next.0` or higher.
+
+### DEPENDENCY UPDATES
+* **Updated**: `@angular/core`, `@angular/material`, `@angular/cdk` to `^18.2.0`
+* **Updated**: `ontimize-web-ngx@18.0.0-next.0`
+* **Removed**: `@angular/flex-layout`
+
 ## 15.1.1 (2025-11-27)
 > [!NOTE]
 > This version requires `ontimize-web-ngx` version `15.7.1` or higher.

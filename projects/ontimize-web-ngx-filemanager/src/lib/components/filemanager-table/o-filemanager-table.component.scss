@@ -20,6 +20,18 @@
     }
   }
 
+  // Breadcrumb items and detail/edit action cells are native <button>s:
+  // strip the UA button styles so they render like the plain containers they replaced.
+  button.breadcrumb-item,
+  button.o-action-cell-renderer {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+  }
+
   .ontimize-table.o-table .o-table-container {
     padding-bottom: 8px;
   }

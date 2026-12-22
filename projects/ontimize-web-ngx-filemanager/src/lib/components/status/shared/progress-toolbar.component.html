@@ -1,0 +1,19 @@
+<mat-toolbar color="primary">
+  <div class="mat-toolbar-tools o-flex-row o-flex-fill o-layout-align-start-center">
+
+    @if (title) {
+      <div class="o-flex-row o-layout-align-center-center">
+        <span>{{ title }}</span>
+      </div>
+    }
+    <span class="fill-remaining"></span>
+
+    <button type="button" mat-icon-button (click)="toggleCollapse.emit()">
+      <mat-icon>{{ collapsed ? 'keyboard_arrow_up' : 'keyboard_arrow_down' }}</mat-icon>
+    </button>
+
+    <button type="button" mat-icon-button (click)="closed.emit()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+</mat-toolbar>
